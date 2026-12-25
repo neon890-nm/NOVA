@@ -334,9 +334,88 @@
 
         </main>
 
+    </main>
+
+    <!-- HISTORY MODAL -->
+    <div class="panel-overlay" id="historyOverlay">
+        <div class="management-panel">
+
+            <div class="panel-header">
+                <div>
+                    <span class="eyebrow">YOUR ACTIVITY</span>
+                    <h2>Chat History</h2>
+                </div>
+
+                <button class="close-btn"
+                    onclick="closePanels()">×</button>
+            </div>
+
+            <p class="panel-description">
+                Revisit your previous conversations with NOVA.
+            </p>
+
+            <div id="historyList" class="history-list"></div>
+
+            <button class="panel-action danger-btn"
+                onclick="clearHistory()">
+                Clear All History
+            </button>
+
+        </div>
     </div>
 
 
-    <script src="script.js"></script>
+    <!-- SETTINGS MODAL -->
+    <div class="panel-overlay" id="settingsOverlay">
+        <div class="management-panel">
+
+            <div class="panel-header">
+                <div>
+                    <span class="eyebrow">PREFERENCES</span>
+                    <h2>NOVA Settings</h2>
+                </div>
+
+                <button class="close-btn"
+                    onclick="closePanels()">×</button>
+            </div>
+
+            <div class="settings-section">
+                <h3>Profile Settings</h3>
+
+                <label>Display Name</label>
+
+                <input type="text" id="settingsName"
+                    placeholder="Your name">
+
+                <button class="panel-action"
+                    onclick="updateProfile()">
+                    Save Changes
+                </button>
+            </div>
+
+            <div class="settings-section">
+                <h3>Application</h3>
+
+                <p>Version 1.0.0</p>
+                <p>Environment: NOVA Demo</p>
+                <p>Storage: Browser Local Storage</p>
+            </div>
+
+            <div class="settings-section">
+                <h3>Privacy</h3>
+
+                <p>Your demo conversations are stored locally
+                in this browser.</p>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
 </body>
 </html>
+

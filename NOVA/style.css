@@ -1030,3 +1030,169 @@ footer span {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* =================================
+   PHASE 2 - MANAGEMENT PANELS
+================================= */
+
+.panel-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.panel-overlay.show {
+    display: flex;
+    animation: fadeIn 0.25s ease;
+}
+
+.management-panel {
+    background: #101625;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 30px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: fadeUp 0.3s ease;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.panel-header h2 {
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+.panel-description {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.history-item {
+    width: 100%;
+    text-align: left;
+    padding: 15px;
+    background: #151d2d;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: white;
+    transition: 0.2s;
+}
+
+.history-item:hover {
+    border-color: var(--blue);
+    background: #1b2740;
+}
+
+.history-item strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.history-item small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 35px 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.panel-action {
+    width: 100%;
+    padding: 13px;
+    background: var(--blue);
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: 0.2s;
+}
+
+.panel-action:hover {
+    background: #7299ff;
+}
+
+.danger-btn {
+    background: #512b38;
+    color: #ffb0bd;
+}
+
+.danger-btn:hover {
+    background: #713747;
+}
+
+.settings-section {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.settings-section h3 {
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+.settings-section label {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.settings-section input {
+    width: 100%;
+    padding: 13px;
+    background: #090e19;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+}
+
+.settings-section input:focus {
+    border-color: var(--blue);
+}
+
+.settings-section p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 2;
+}
+
+@media (max-width: 500px) {
+    .management-panel {
+        padding: 22px;
+    }
+
+    .panel-header h2 {
+        font-size: 21px;
+    }
+}
