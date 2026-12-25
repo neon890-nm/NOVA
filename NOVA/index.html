@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA | AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">✦</span> NOVA
+        </a>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <button class="nav-login" onclick="openAuth('login')">
+                Sign In
+            </button>
+            <button class="nav-signup" onclick="openAuth('signup')">
+                Get Started
+            </button>
+        </div>
+
+        <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+    </nav>
+
+
+    <!-- LANDING PAGE -->
+    <main id="landing">
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <div class="status">
+                    <span class="status-dot"></span>
+                    YOUR INTELLIGENT COMPANION
+                </div>
+
+                <h1>
+                    Meet the future.<br>
+                    Meet <span>NOVA.</span>
+                </h1>
+
+                <p>
+                    An intelligent assistant designed to help you
+                    think, create, explore and accomplish more.
+                    Your digital world starts here.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="primary-btn"
+                        onclick="openAuth('signup')">
+                        Get Started →
+                    </button>
+
+                    <a href="#features" class="secondary-btn">
+                        Explore Features
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    <span>✦</span> Intelligent. Adaptive. Limitless.
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <div class="nova-core">
+                    <div class="core-inner">✦</div>
+                </div>
+
+                <div class="floating-label label-one">
+                    <span class="status-dot"></span>
+                    SYSTEM ONLINE
+                </div>
+
+                <div class="floating-label label-two">
+                    AI CORE ACTIVE
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+        <section class="features" id="features">
+
+            <div class="section-heading">
+                <span>WHAT MAKES NOVA DIFFERENT</span>
+                <h2>One assistant. Endless possibilities.</h2>
+                <p>Everything you need in one intelligent workspace.</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">✧</div>
+                    <h3>AI Conversation</h3>
+                    <p>Interact with an intelligent assistant through
+                    a simple conversational interface.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">◈</div>
+                    <h3>Smart Dashboard</h3>
+                    <p>Access your workspace and manage your
+                    assistant from one place.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⌘</div>
+                    <h3>Personal Workspace</h3>
+                    <p>A personalized environment for your
+                    everyday digital activities.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <span>✦ NOVA</span>
+            <p>Designed for a smarter tomorrow.</p>
+            <p>© 2026 NOVA. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+
+    <!-- AUTHENTICATION MODAL -->
+    <div class="auth-overlay" id="authOverlay">
+
+        <div class="auth-box">
+
+            <button class="close-btn" onclick="closeAuth()">×</button>
+
+            <div class="auth-logo">✦</div>
+
+            <h2 id="authTitle">Welcome Back</h2>
+            <p id="authSubtitle">Sign in to continue to NOVA.</p>
+
+            <form id="authForm">
+
+                <div class="form-group" id="nameGroup">
+                    <label>Your Name</label>
+                    <input type="text" id="nameInput"
+                        placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="emailInput"
+                        placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="passwordInput"
+                        placeholder="Enter your password"
+                        minlength="6" required>
+                </div>
+
+                <button type="submit" class="primary-btn auth-submit">
+                    Continue →
+                </button>
+
+            </form>
+
+            <p class="auth-switch" id="authSwitch">
+                Don't have an account?
+                <a href="#" onclick="switchAuth(event)">Sign Up</a>
+            </p>
+
+            <p class="auth-message" id="authMessage"></p>
+
+            <p class="demo-note">
+                Demo authentication only. Do not use a real password.
+            </p>
+
+        </div>
+    </div>
+
+
+    <!-- DASHBOARD -->
+    <div class="dashboard" id="dashboard">
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <span>✦</span> NOVA
+                <button class="sidebar-close"
+                    onclick="toggleSidebar()">×</button>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <button class="side-link active">
+                <span>◈</span> Overview
+            </button>
+
+            <button class="side-link" onclick="newChat()">
+                <span>✧</span> New Conversation
+            </button>
+
+            <button class="side-link" onclick="showHistory()">
+                <span>◷</span> History
+            </button>
+
+            <div class="sidebar-label">PERSONAL</div>
+
+            <button class="side-link" onclick="showSettings()">
+                <span>⚙</span> Settings
+            </button>
+
+            <div class="sidebar-bottom">
+                <div class="user-profile">
+                    <div class="avatar" id="userAvatar">N</div>
+                    <div>
+                        <strong id="sidebarName">User</strong>
+                        <small>Personal Account</small>
+                    </div>
+                </div>
+
+                <button class="logout-btn" onclick="logout()">
+                    ↪ Sign Out
+                </button>
+            </div>
+
+        </aside>
+
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <button class="menu-toggle dashboard-menu"
+                    onclick="toggleSidebar()">☰</button>
+
+                <div class="breadcrumb">NOVA / <span>Workspace</span></div>
+
+                <div class="header-status">
+                    <span class="status-dot"></span> ONLINE
+                </div>
+            </header>
+
+
+            <section class="dashboard-content">
+
+                <div class="welcome-section">
+                    <span class="eyebrow">YOUR PERSONAL AI SPACE</span>
+                    <h1>Welcome back, <span id="welcomeName">User</span>.</h1>
+                    <p>What would you like to accomplish today?</p>
+                </div>
+
+
+                <div class="quick-cards">
+
+                    <button class="quick-card"
+                        onclick="setPrompt('Help me organize my day.')">
+                        <span>◷</span>
+                        <strong>Plan my day</strong>
+                        <small>Organize your tasks</small>
+                    </button>
+
+                    <button class="quick-card"
+                        onclick="setPrompt('Help me learn something new.')">
+                        <span>✧</span>
+                        <strong>Learn something</strong>
+                        <small>Explore new ideas</small>
+                    </button>
+
+                    <button class="quick-card"
+                        onclick="setPrompt('Give me creative project ideas.')">
+                        <span>◇</span>
+                        <strong>Get creative</strong>
+                        <small>Explore possibilities</small>
+                    </button>
+
+                </div>
+
+
+                <!-- CHAT AREA -->
+                <div class="chat-container">
+
+                    <div class="chat-heading">
+                        <div>
+                            <span class="status-dot"></span>
+                            NOVA AI
+                            <small>Assistant Interface</small>
+                        </div>
+
+                        <button onclick="newChat()" class="clear-chat">
+                            + New Chat
+                        </button>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+
+                        <div class="message nova-message">
+                            <div class="message-avatar">✦</div>
+                            <div class="message-content">
+                                <strong>NOVA</strong>
+                                <p>Hello! I'm NOVA, your personal
+                                digital assistant. How can I help
+                                you today?</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <form class="chat-input-area" id="chatForm">
+                        <input type="text" id="chatInput"
+                            placeholder="Message NOVA..."
+                            autocomplete="off" required>
+
+                        <button type="submit" class="send-btn">
+                            ↑
+                        </button>
+                    </form>
+
+                    <p class="chat-disclaimer">
+                        NOVA demo mode · Responses are simulated.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
